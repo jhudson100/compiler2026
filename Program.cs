@@ -1,7 +1,25 @@
 ﻿using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
+public class StopIteration : Exception{
+}
+
 public class Program {
+
+    static void walk( TreeNode n, Action<TreeNode> callback){
+        try{
+            walkHelper(n,callback);
+        } catch(StopIteration){
+        }
+    }
+
+    static void walkHelper(TreeNode n, Action<TreeNode> callback){
+        callback(n);
+        foreach( TreeNode c in n.getChildren())
+        {
+            walkHelper(c,callback);
+        }
+    }
 
     public static void Main(string[] args)
     {
@@ -14,6 +32,34 @@ public class Program {
         var p = ProgramNode.parse(T);
 
         Treedump.textTree(p, Console.Out);
+
+        walk( p, (TreeNode n) => {
+            var e = n as ExprNode;
+            if( e == null )
+                return;
+
+            using(var w = new StreamWriter("tree.dot"))
+            {
+                w.WriteLine("graph foo {");
+                walk( e, (c) =>
+                {
+                    ExprNode ee = (ExprNode)c;
+                    w.WriteLine( $"{ee.unique} [label=\"{ee.token.lexeme}\"];");
+                });
+
+                walk( e, (c) => {
+                    ExprNode ee = (ExprNode)c;
+                    foreach(var x in ee.getChildren() ){
+                        ExprNode xx = (ExprNode)x;
+                        w.WriteLine( $"{ee.unique} -- {xx.unique}" );
+                    }
+                });
+                    w.WriteLine("}");   
+            }
+            throw new StopIteration();
+        });
+
+
         // List<Token> tokens = new();
         // while (true)
         // {

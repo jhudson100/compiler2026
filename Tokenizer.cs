@@ -1,11 +1,17 @@
 public class Tokenizer{
     private string input;
     private int index;
+    private int line;
 
     public Tokenizer()
     {
     
     }
+
+    public int getCurrentLine(){
+        return line;
+    }
+
     public void setInput(string input)
     {
         this.input = input;
@@ -39,5 +45,26 @@ public class Tokenizer{
 
     public string peek(){
         throw new NotImplementedException();
+    }
+
+    public void rewind(){
+        throw new NotImplementedException();
+    }
+
+    public List<Token> readUntil( params string[] terminatingSymbol){
+        List<Token> L = new();
+        while (true)
+        {
+            var t = this.next();
+            foreach( var sym in terminatingSymbol)
+            {
+                if( sym == t.sym)
+                {
+                    this.rewind();
+                    return L;
+                }
+            }
+            L.Add(t);
+        }
     }
 }

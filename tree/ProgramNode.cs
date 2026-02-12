@@ -15,4 +15,11 @@ public class ProgramNode : TreeNode
         }
         return p;
     }
+
+    public override List<TreeNode> getChildren()
+    {
+        List<TreeNode> tmp = new();
+        tmp.AddRange(funcs);
+        return tmp;
+    }
 }

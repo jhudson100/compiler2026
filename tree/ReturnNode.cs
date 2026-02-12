@@ -27,7 +27,17 @@ public class ReturnExprNode : ReturnNode {
     public ReturnExprNode(Token ret, ExprNode e) : base(ret){
         this.expr=e;
     }
+
+    public override List<TreeNode> getChildren()
+    {
+        return new(){expr};
+    }
 }
 public class ReturnVoidNode: ReturnNode {
     public ReturnVoidNode(Token ret): base(ret){}
+
+    public override List<TreeNode> getChildren()
+    {
+        return new ();
+    }
 }

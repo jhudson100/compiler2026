@@ -32,4 +32,10 @@ public class FuncdefNode: TreeNode{
         return new FuncdefNode(returnType, name, stmts );
     }
 
+    public override List<TreeNode> getChildren()
+    {
+        List<TreeNode> L = new();
+        L.AddRange(stmts);
+        return L;
+    }
 }
