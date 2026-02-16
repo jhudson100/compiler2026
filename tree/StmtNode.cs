@@ -9,6 +9,10 @@ public abstract class StmtNode : TreeNode
         //     return CondNode.parse(T);
         // }
         
+        if( ExprNode.canParse(T) ){
+            return ExprNode.parse(T);
+        }
+        
         Utils.error($"Expecting statement but did not get one at line"); //{T.getCurrentLine()}");
         throw new Exception(); //bogus
     }

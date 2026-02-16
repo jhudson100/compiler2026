@@ -21,6 +21,21 @@ public class Program {
         }
     }
 
+
+    static void walkPostorder( TreeNode n, Action<TreeNode> callback){
+        try{
+            walkPostorderHelper(n,callback);
+        } catch(StopIteration){
+        }
+    }
+
+    static void walkPostorderHelper(TreeNode n, Action<TreeNode> callback){
+        foreach( TreeNode c in n.getChildren())
+        {
+            walkPostorderHelper(c,callback);
+        }
+        callback(n);
+    }
     public static void Main(string[] args)
     {
         var T = new Tokenizer();
@@ -31,6 +46,16 @@ public class Program {
 
         var p = ProgramNode.parse(T);
 
+        walkPostorder(p, (n) => {
+            n.setType();
+        });
+        
+        walkPostorder(p, (n) => {
+            n.typeCheck();
+        });
+        
+        
+        
         Treedump.textTree(p, Console.Out);
 
         walk( p, (TreeNode n) => {

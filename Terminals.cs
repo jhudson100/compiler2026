@@ -8,7 +8,8 @@ public static class Terminals{
         IF :: if
         ID :: a|b|c
         STRINGCONSTANT :: ""(\\""|[^""])*""
-
+        EQNEQOP :: ==|!=
+        GLOP :: >=|>|<=|<
     ";
 
     public class Terminal{

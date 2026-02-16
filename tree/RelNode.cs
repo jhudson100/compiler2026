@@ -1,0 +1,13 @@
+public class RelNodeEqNeq : BinaryOperator
+{
+    public RelNodeEqNeq(Token tok, ExprNode left, ExprNode right): 
+        base(tok,left,right,[]
+        [
+            new(VarType.Int, VarType.Bool),
+            new(VarType.Float, VarType.Bool),
+            new(VarType.String, VarType.Bool),
+            new(VarType.Bool,VarType.Bool)
+        ]
+
+        ){}
+}

@@ -9,6 +9,12 @@ public class VarType{
                 throw new Exception();  //dummy
         }
     }
+    public static readonly IntType Int = new();
+    public static readonly FloatType Float = new();
+    public static readonly BoolType Bool = new();
+    public static readonly StringType String = new();
+    public static readonly VoidType Void = new();
+    
 }
 
 public class IntType: VarType{
@@ -16,6 +22,8 @@ public class IntType: VarType{
 public class FloatType: VarType{
 }
 public class StringType: VarType{
+}
+public class BoolType: VarType{
 }
 public class VoidType: VarType{
 }
