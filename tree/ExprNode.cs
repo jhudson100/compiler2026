@@ -64,8 +64,8 @@ public abstract class ExprNode : StmtNode
         { "NEGATE", new( 250, Associativity.RIGHT, (tok,left,right) => new PowNode(tok,left,right) ) },
         { "MULOP" , new( 200, Associativity.LEFT,  (tok,left,right) => new MulNode(tok,left,right) ) },
         { "ADDOP" , new( 100, Associativity.LEFT,  (tok,left,right) => new AddNode(tok,left,right) ) },
-        { "SUBOP" , new( 100, Associativity.LEFT,  (tok,left,right) => new AddNode(tok,left,right) ) }
-        { "EQNEQOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeEqNeq(tok,left,right) ) }
+        { "SUBOP" , new( 100, Associativity.LEFT,  (tok,left,right) => new AddNode(tok,left,right) ) },
+        { "EQNEQOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeEqNeq(tok,left,right) ) },
         { "GLOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeGlop(tok,left,right) ) }
     };
 
