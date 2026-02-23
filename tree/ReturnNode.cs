@@ -32,6 +32,10 @@ public class ReturnExprNode : ReturnNode {
     {
         return new(){expr};
     }
+    public override void typeCheck(){
+        throw new NotImplementedException();
+    }
+    
 }
 public class ReturnVoidNode: ReturnNode {
     public ReturnVoidNode(Token ret): base(ret){}
@@ -39,5 +43,10 @@ public class ReturnVoidNode: ReturnNode {
     public override List<TreeNode> getChildren()
     {
         return new ();
+    }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
     }
 }

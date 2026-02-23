@@ -5,7 +5,7 @@ public class Tokenizer{
 
     public Tokenizer()
     {
-    
+        throw new NotImplementedException();
     }
 
     public int getCurrentLine(){

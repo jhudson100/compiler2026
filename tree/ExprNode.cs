@@ -47,6 +47,7 @@ public abstract class ExprNode : StmtNode
     {
         public readonly int precedence;
         public readonly Associativity assoc;
+        public readonly int arity;
 
         //this represents a function that takes three arguments
         //(token, exprnode, exrnode) and returns an exprnode.
@@ -57,16 +58,20 @@ public abstract class ExprNode : StmtNode
             this.assoc = assoc;
             this.maker = maker;
         }
+        public OpInfo(int precedence, Associativity assoc, Func<Token, ExprNode, ExprNode> maker){
+            throw new NotImplementedException();
+        }
+
     }
 
     static Dictionary<string, OpInfo> operators = new(){
         { "POWOP" , new( 300, Associativity.RIGHT, (tok,left,right) => new PowNode(tok,left,right) ) },
-        { "NEGATE", new( 250, Associativity.RIGHT, (tok,left,right) => new PowNode(tok,left,right) ) },
+        { "NEGATE", new( 250, Associativity.RIGHT, (tok,right) => new NegateNode(tok,right) ) },
         { "MULOP" , new( 200, Associativity.LEFT,  (tok,left,right) => new MulNode(tok,left,right) ) },
         { "ADDOP" , new( 100, Associativity.LEFT,  (tok,left,right) => new AddNode(tok,left,right) ) },
         { "SUBOP" , new( 100, Associativity.LEFT,  (tok,left,right) => new AddNode(tok,left,right) ) },
         { "EQNEQOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeEqNeq(tok,left,right) ) },
-        { "GLOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeGlop(tok,left,right) ) }
+        { "GLOP" , new( 50, Associativity.NONE,  (tok,left,right) => new RelNodeGreaterLess(tok,left,right) ) }
     };
 
     static bool isOperator(string sym)
@@ -90,7 +95,7 @@ public abstract class ExprNode : StmtNode
         }
     }
 
-    public static ExprNode parse(Tokenizer T)
+    public static new ExprNode parse(Tokenizer T)
     {
 
         var tokens = T.readUntil("LBRACE", "$$", "$");
@@ -106,8 +111,8 @@ public abstract class ExprNode : StmtNode
         foreach (Token t in tokens)
         {
 
-            handleToken(t, ref state);
-            if (something)
+            handleToken(t, termStack, operatorStack, ref state);
+            if (false)  //dummy, need to fill this in
             {
                 //handleToken(new Token("func-call", ...), ref state);
             }
@@ -122,7 +127,7 @@ public abstract class ExprNode : StmtNode
         return termStack.Pop();
     }
 
-    static void handleToken(Token t, ref AutomatonState state)
+    static void handleToken(Token t, Stack<ExprNode> termStack, Stack<Token> operatorStack, ref AutomatonState state)
     {
         if( t.sym == "SUBOP" && state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
             t.sym = "NEGATE";
@@ -143,7 +148,7 @@ public abstract class ExprNode : StmtNode
         } else if( t.sym == "LPAREN")
         {
             if( state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
-                opStack.Push(t);
+                operatorStack.Push(t);
                 //don't change states
             } else
             {
@@ -181,7 +186,7 @@ public abstract class ExprNode : StmtNode
                         //no state transition
                     } else {
                         //it is a postfix operator (ex: x++)
-                        Utils.error();
+                        Utils.error("error");
                     }
                 } else if( state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
                 {
@@ -190,7 +195,7 @@ public abstract class ExprNode : StmtNode
                         //no state transition because we can repeat the operator
                     } else {
                         //it is a prefix operator (ex: ~3)
-                        Utils.error();
+                        Utils.error("error");
                     }
                 }
             }
@@ -234,7 +239,7 @@ public abstract class ExprNode : StmtNode
 
     public static bool canParse(Tokenizer T){
         var t = T.peek();
-        switch (t.sym)
+        switch (t)
         {
             case "NUM":
             case "FNUM":

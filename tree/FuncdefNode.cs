@@ -38,4 +38,9 @@ public class FuncdefNode: TreeNode{
         L.AddRange(stmts);
         return L;
     }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -11,7 +11,7 @@ public abstract class BinaryOperator : ExprNode{
         this.right = right;
         this.legal = legal;
     }
-    public override setType()
+    public override void setType()
     {
         if( legal.Length == 0 )
             return;
@@ -30,5 +30,10 @@ public abstract class BinaryOperator : ExprNode{
     public override List<TreeNode> getChildren()
     {
         return new(){ left,right };
+    }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
     }
 }

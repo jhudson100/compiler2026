@@ -20,4 +20,9 @@ public class Term: ExprNode {
                 throw new Exception();
         }
     }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

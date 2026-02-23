@@ -1,0 +1,12 @@
+{
+    "FormattingOptions": {
+        "NewLineForElse": false,
+        "NewLineForFinally": false,
+        "NewLinesForBracesInMethods": false,
+        "NewLineForCatch": false,
+        "NewLinesForBracesInControlBlocks": false,
+        "NewLinesForBracesInLambdaExpressionBody": false,
+        "NewLinesForBracesInProperties": false
+
+    }
+}

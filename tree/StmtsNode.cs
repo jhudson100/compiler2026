@@ -22,4 +22,9 @@ public class StmtsNode : TreeNode
     {
         throw new NotImplementedException();
     }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

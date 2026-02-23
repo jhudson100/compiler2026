@@ -47,7 +47,9 @@ public class Program {
         var p = ProgramNode.parse(T);
 
         walkPostorder(p, (n) => {
-            n.setType();
+            var e = n as ExprNode;
+            if(e != null )
+                e.setType();
         });
         
         walkPostorder(p, (n) => {

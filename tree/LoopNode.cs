@@ -7,7 +7,7 @@ public class LoopNode : StmtNode
         this.expr=expr;
         this.stmts=stmts;
     }
-    public static LoopNode parse(Tokenizer T)
+    public static new LoopNode parse(Tokenizer T)
     {
         T.expect("WHILE");
         var expr = ExprNode.parse(T);
@@ -22,6 +22,7 @@ public class LoopNode : StmtNode
     {
         if( expr.type != VarType.Bool)
         {
-            Utils.error(...);
+            Utils.error("Error");
         }
+    }
 }

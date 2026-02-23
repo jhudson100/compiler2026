@@ -9,4 +9,14 @@ public class AddNode : BinaryOperator
         ]
 
         ){}
+
+    public override void setType()
+    {
+        throw new NotImplementedException();
+    }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

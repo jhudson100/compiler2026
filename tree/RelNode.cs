@@ -1,7 +1,7 @@
 public class RelNodeEqNeq : BinaryOperator
 {
     public RelNodeEqNeq(Token tok, ExprNode left, ExprNode right): 
-        base(tok,left,right,[]
+        base(tok,left,right,
         [
             new(VarType.Int, VarType.Bool),
             new(VarType.Float, VarType.Bool),
@@ -10,4 +10,9 @@ public class RelNodeEqNeq : BinaryOperator
         ]
 
         ){}
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

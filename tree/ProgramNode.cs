@@ -22,4 +22,9 @@ public class ProgramNode : TreeNode
         tmp.AddRange(funcs);
         return tmp;
     }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -4,4 +4,9 @@ public class CondNode : StmtNode
     {
         throw new NotImplementedException();
     }
+
+    public override void typeCheck()
+    {
+        throw new NotImplementedException();
+    }
 }
