@@ -6,7 +6,7 @@ public class StopIteration : Exception{
 
 public class Program {
 
-    static void walk( TreeNode n, Action<TreeNode> callback){
+    public static void walk( TreeNode n, Action<TreeNode> callback){
         try{
             walkHelper(n,callback);
         } catch(StopIteration){
@@ -22,7 +22,7 @@ public class Program {
     }
 
 
-    static void walkPostorder( TreeNode n, Action<TreeNode> callback){
+    public static void walkPostorder( TreeNode n, Action<TreeNode> callback){
         try{
             walkPostorderHelper(n,callback);
         } catch(StopIteration){
@@ -46,6 +46,13 @@ public class Program {
 
         var p = ProgramNode.parse(T);
 
+        walk( p , (n) =>
+        {
+            foreach(var c in n.getChildren())
+            {
+                c.parent=n;
+            }
+        });
         walkPostorder(p, (n) => {
             var e = n as ExprNode;
             if(e != null )

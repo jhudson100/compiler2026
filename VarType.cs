@@ -9,6 +9,27 @@ public class VarType{
                 throw new Exception();  //dummy
         }
     }
+
+    public override bool Equals(Object? other){
+        if( Object.ReferenceEquals(other,null))
+            return false;
+        return this.GetType() == other.GetType();
+    }
+    public override int GetHashCode()
+    {
+        throw new NotImplementedException();
+    }
+    public static bool operator==(VarType v1, VarType v2){
+        if( Object.ReferenceEquals(v1,v2) )
+            return true;
+        if( Object.ReferenceEquals(v1,null))
+            return false;
+        return v1.Equals(v2);
+    }
+    public static bool operator!=(VarType v1, VarType v2){
+        return !(v1==v2);
+    }
+
     public static readonly IntType Int = new();
     public static readonly FloatType Float = new();
     public static readonly BoolType Bool = new();
@@ -26,4 +47,26 @@ public class StringType: VarType{
 public class BoolType: VarType{
 }
 public class VoidType: VarType{
+}
+
+public class ParamInfo{
+    public string name;
+    public VarType type;
+}
+public class FuncType: VarType
+{
+    public VarType returnType;
+    public List<ParamInfo> parameters;
+}
+
+public class NeverMatchesAnyType: VarType
+{
+    public override bool Equals(Object? o)
+    {
+        return false;
+    }
+    public override int GetHashCode()
+    {
+        throw new NotImplementedException();
+    }
 }

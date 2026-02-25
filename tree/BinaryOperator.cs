@@ -1,6 +1,6 @@
 public abstract class BinaryOperator : ExprNode{
-    ExprNode left;
-    ExprNode right;
+    public ExprNode left;
+    public ExprNode right;
     LegalOperand[] legal;
     protected BinaryOperator(
         Token tok,ExprNode left, ExprNode right,

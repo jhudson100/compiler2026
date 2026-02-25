@@ -2,13 +2,12 @@
 
 public class FuncdefNode: TreeNode{
 
-    public VarType returnType;
     public Token name;
     public StmtsNode stmts;
+    public VarInfo? info;
 
-    private FuncdefNode(VarType returnType, Token name, StmtsNode stmts)
+    private FuncdefNode(Token name, StmtsNode stmts)
     {
-        this.returnType=returnType;
         this.name=name;
         this.stmts=stmts;
     }
@@ -17,6 +16,7 @@ public class FuncdefNode: TreeNode{
     {
         T.expect("FUNC");
         var name = T.expect("ID");
+        SymbolTable.declare(name,new FuncType(),new GlobalLocation());
         T.expect("LPAREN");
         T.expect("RPAREN");
         VarType returnType;
@@ -29,7 +29,10 @@ public class FuncdefNode: TreeNode{
             returnType = new VoidType();
         }
         StmtsNode stmts = StmtsNode.parse(T);
-        return new FuncdefNode(returnType, name, stmts );
+        var f = new FuncdefNode(name, stmts );
+        f.info = SymbolTable.lookup(name.lexeme,-1);
+        return f;
+
     }
 
     public override List<TreeNode> getChildren()

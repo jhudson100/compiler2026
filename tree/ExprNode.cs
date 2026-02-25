@@ -136,10 +136,15 @@ public abstract class ExprNode : StmtNode
         
         
         
-        if (t.sym == "NUM" || t.sym == "ID" || t.sym == "FNUM" || t.sym == "BOOLCONSTANT" || t.sym == "STRINGCONSTANT" )
+        if (t.sym == "NUM" || t.sym == "ID" || t.sym == "FNUM" || t.sym == "BOOLCONSTANT" || t.sym == "STRINGCONSTANT" || t.sym == "TYPE" )
         {
             if( state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
-                termStack.Push(new Term(t));
+                if( t.sym == "ID" )
+                    termStack.Push(new Variable(t));
+                else if( t.sym == "TYPE" )
+                    termStack.Push(new CastType(t));
+                else
+                    termStack.Push(new Term(t));
                 state = AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP;
             } else
             {
