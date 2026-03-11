@@ -1,11 +1,15 @@
 
 
+
+using ASM;
+
 public class FuncdefNode: TreeNode{
 
     public Token name;
     public StmtsNode stmts;
     public VarInfo? info;
 
+    Label lbl = new();
     private FuncdefNode(Token name, StmtsNode stmts)
     {
         this.name=name;
@@ -46,4 +50,15 @@ public class FuncdefNode: TreeNode{
     {
         throw new NotImplementedException();
     }
+
+    public override void genCode()
+    {
+        Asm.emit(
+            new Comment( $" **************  {this.name.lexeme} ************"),
+            this.lbl
+        );
+        this.stmts.genCode();
+        Asm.emit(new Comment($" ************ End of {this.name.lexeme} *********"));
+    }
+
 }

@@ -1,19 +1,25 @@
-public abstract class ReturnNode : StmtNode {
+using ASM;
+
+public abstract class ReturnNode : StmtNode
+{
     public Token RETURN;    //for error reporting
 
-    protected ReturnNode(Token t){
-        this.RETURN=t;
+    protected ReturnNode(Token t)
+    {
+        this.RETURN = t;
     }
 
-    public new static ReturnNode parse(Tokenizer T){
+    public new static ReturnNode parse(Tokenizer T)
+    {
         var ret = T.expect("RETURN");
-        if( T.peek() == "$$")
+        if (T.peek() == "$$")
         {
             return new ReturnVoidNode(ret);
-        } else
+        }
+        else
         {
             var expr = ExprNode.parse(T);
-            return new ReturnExprNode(ret,expr);           
+            return new ReturnExprNode(ret, expr);
         }
     }
     public static bool canParse(Tokenizer T)
@@ -22,31 +28,42 @@ public abstract class ReturnNode : StmtNode {
     }
 }
 
-public class ReturnExprNode : ReturnNode {
+public class ReturnExprNode : ReturnNode
+{
     public ExprNode expr;
-    public ReturnExprNode(Token ret, ExprNode e) : base(ret){
-        this.expr=e;
+    public ReturnExprNode(Token ret, ExprNode e) : base(ret)
+    {
+        this.expr = e;
     }
 
     public override List<TreeNode> getChildren()
     {
-        return new(){expr};
+        return new() { expr };
     }
-    public override void typeCheck(){
+    public override void typeCheck()
+    {
         throw new NotImplementedException();
     }
-    
+
 }
-public class ReturnVoidNode: ReturnNode {
-    public ReturnVoidNode(Token ret): base(ret){}
+public class ReturnVoidNode : ReturnNode
+{
+    public ReturnVoidNode(Token ret) : base(ret) { }
 
     public override List<TreeNode> getChildren()
     {
-        return new ();
+        return new();
     }
 
     public override void typeCheck()
     {
         throw new NotImplementedException();
+    }
+    public override void genCode()
+    {
+        ASM.Asm.emit(
+            new Comment($"return from {this.RETURN}"),
+            new OpRet()
+        );
     }
 }

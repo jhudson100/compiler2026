@@ -1,97 +1,120 @@
 ﻿using System.Text.Encodings.Web;
 using System.Text.Unicode;
 
-public class StopIteration : Exception{
+public class StopIteration : Exception
+{
 }
 
-public class Program {
+public class Program
+{
 
-    public static void walk( TreeNode n, Action<TreeNode> callback){
-        try{
-            walkHelper(n,callback);
-        } catch(StopIteration){
+    public static void walk(TreeNode n, Action<TreeNode> callback)
+    {
+        try
+        {
+            walkHelper(n, callback);
+        }
+        catch (StopIteration)
+        {
         }
     }
 
-    static void walkHelper(TreeNode n, Action<TreeNode> callback){
+    static void walkHelper(TreeNode n, Action<TreeNode> callback)
+    {
         callback(n);
-        foreach( TreeNode c in n.getChildren())
+        foreach (TreeNode c in n.getChildren())
         {
-            walkHelper(c,callback);
+            walkHelper(c, callback);
         }
     }
 
 
-    public static void walkPostorder( TreeNode n, Action<TreeNode> callback){
-        try{
-            walkPostorderHelper(n,callback);
-        } catch(StopIteration){
+    public static void walkPostorder(TreeNode n, Action<TreeNode> callback)
+    {
+        try
+        {
+            walkPostorderHelper(n, callback);
+        }
+        catch (StopIteration)
+        {
         }
     }
 
-    static void walkPostorderHelper(TreeNode n, Action<TreeNode> callback){
-        foreach( TreeNode c in n.getChildren())
+    static void walkPostorderHelper(TreeNode n, Action<TreeNode> callback)
+    {
+        foreach (TreeNode c in n.getChildren())
         {
-            walkPostorderHelper(c,callback);
+            walkPostorderHelper(c, callback);
         }
         callback(n);
     }
     public static void Main(string[] args)
     {
         var T = new Tokenizer();
-        using( var r = new StreamReader(args[0]))
+        using (var r = new StreamReader(args[0]))
         {
             T.setInput(r.ReadToEnd());
         }
 
         var p = ProgramNode.parse(T);
 
-        walk( p , (n) =>
+        walk(p, (n) =>
         {
-            foreach(var c in n.getChildren())
+            foreach (var c in n.getChildren())
             {
-                c.parent=n;
+                c.parent = n;
             }
         });
-        walkPostorder(p, (n) => {
+        walkPostorder(p, (n) =>
+        {
             var e = n as ExprNode;
-            if(e != null )
+            if (e != null)
                 e.setType();
         });
-        
-        walkPostorder(p, (n) => {
+
+        walkPostorder(p, (n) =>
+        {
             n.typeCheck();
         });
-        
-        
-        
-        Treedump.textTree(p, Console.Out);
 
-        walk( p, (TreeNode n) => {
-            var e = n as ExprNode;
-            if( e == null )
-                return;
 
-            using(var w = new StreamWriter("tree.dot"))
-            {
-                w.WriteLine("graph foo {");
-                walk( e, (c) =>
-                {
-                    ExprNode ee = (ExprNode)c;
-                    w.WriteLine( $"{ee.unique} [label=\"{ee.token.lexeme}\"];");
-                });
+        p.genCode();
+        using (var w = new StreamWriter("out.asm"))
+        {
+            ASM.Asm.write(w, new ASM.Label()) ; //this is bogus
+        }
+        Run.compile("out.asm");
 
-                walk( e, (c) => {
-                    ExprNode ee = (ExprNode)c;
-                    foreach(var x in ee.getChildren() ){
-                        ExprNode xx = (ExprNode)x;
-                        w.WriteLine( $"{ee.unique} -- {xx.unique}" );
-                    }
-                });
-                    w.WriteLine("}");   
-            }
-            throw new StopIteration();
-        });
+
+
+
+        // Treedump.textTree(p, Console.Out);
+
+        // walk( p, (TreeNode n) => {
+        //     var e = n as ExprNode;
+        //     if( e == null )
+        //         return;
+
+        //     using(var w = new StreamWriter("tree.dot"))
+        //     {
+        //         w.WriteLine("graph foo {");
+        //         walk( e, (c) =>
+        //         {
+        //             ExprNode ee = (ExprNode)c;
+        //             w.WriteLine( $"{ee.unique} [label=\"{ee.token.lexeme}\"];");
+        //         });
+
+        //         walk( e, (c) => {
+        //             ExprNode ee = (ExprNode)c;
+        //             foreach(var x in ee.getChildren() ){
+        //                 ExprNode xx = (ExprNode)x;
+        //                 w.WriteLine( $"{ee.unique} -- {xx.unique}" );
+        //             }
+        //         });
+        //             w.WriteLine("}");   
+        //     }
+        //     throw new StopIteration();
+        // });
 
 
         // List<Token> tokens = new();
