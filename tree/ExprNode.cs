@@ -1,17 +1,21 @@
 public abstract class ExprNode : StmtNode
 {
+
+    public Temporary? temporary;
+
     public Token token;
 
     public readonly string unique;
 
     private static int ctr = 0;
 
-    enum AutomatonState{
+    enum AutomatonState
+    {
         EXPECTING_TERM_OR_PREFIX_OP,        //q0
         EXPECTING_INFIX_OR_POSTFIX_OP       //q1
     }
 
-    public VarType? type=null;
+    public VarType? type = null;
     public abstract void setType();
 
 
@@ -58,7 +62,8 @@ public abstract class ExprNode : StmtNode
             this.assoc = assoc;
             this.maker = maker;
         }
-        public OpInfo(int precedence, Associativity assoc, Func<Token, ExprNode, ExprNode> maker){
+        public OpInfo(int precedence, Associativity assoc, Func<Token, ExprNode, ExprNode> maker)
+        {
             throw new NotImplementedException();
         }
 
@@ -129,76 +134,95 @@ public abstract class ExprNode : StmtNode
 
     static void handleToken(Token t, Stack<ExprNode> termStack, Stack<Token> operatorStack, ref AutomatonState state)
     {
-        if( t.sym == "SUBOP" && state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
+        if (t.sym == "SUBOP" && state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP)
+        {
             t.sym = "NEGATE";
         }
 
-        
-        
-        
-        if (t.sym == "NUM" || t.sym == "ID" || t.sym == "FNUM" || t.sym == "BOOLCONSTANT" || t.sym == "STRINGCONSTANT" || t.sym == "TYPE" )
+
+
+
+        if (t.sym == "NUM" || t.sym == "ID" || t.sym == "FNUM" || t.sym == "BOOLCONSTANT" || t.sym == "STRINGCONSTANT" || t.sym == "TYPE")
         {
-            if( state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
-                if( t.sym == "ID" )
+            if (state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP)
+            {
+                if (t.sym == "ID")
                     termStack.Push(new Variable(t));
-                else if( t.sym == "TYPE" )
+                else if (t.sym == "TYPE")
                     termStack.Push(new CastType(t));
                 else
                     termStack.Push(new Term(t));
                 state = AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP;
-            } else
+            }
+            else
             {
                 Utils.error("blah");
             }
-        } else if( t.sym == "LPAREN")
+        }
+        else if (t.sym == "LPAREN")
         {
-            if( state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP ){
+            if (state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP)
+            {
                 operatorStack.Push(t);
                 //don't change states
-            } else
+            }
+            else
             {
                 Utils.error("blah");
             }
-        } else if( t.sym == "RPAREN")
+        }
+        else if (t.sym == "RPAREN")
         {
-             if( state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP ){
+            if (state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
+            {
                 //...pop operators and apply until LPAREN bubbles to top of the stack...
                 //don't change states
-            } else
+            }
+            else
             {
                 Utils.error("blah");
-            }  
-        } else if (isOperator(t.sym))
+            }
+        }
+        else if (isOperator(t.sym))
         {
 
             var opinfo = operators[t.sym];
-            if( opinfo.arity == 2)
+            if (opinfo.arity == 2)
             {
-                if( state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
+                if (state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
                 {
                     state = AutomatonState.EXPECTING_TERM_OR_PREFIX_OP;
-                } else {
+                }
+                else
+                {
                     Utils.error("Expecting infix operator here");
                 }
-            } else
+            }
+            else
             {
                 //unary operator
-                if( state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP)
+                if (state == AutomatonState.EXPECTING_TERM_OR_PREFIX_OP)
                 {
-                    if( opinfo.assoc == Associativity.RIGHT)
+                    if (opinfo.assoc == Associativity.RIGHT)
                     {
                         //ok: it is a prefix operator. Example: ~7
                         //no state transition
-                    } else {
+                    }
+                    else
+                    {
                         //it is a postfix operator (ex: x++)
                         Utils.error("error");
                     }
-                } else if( state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
+                }
+                else if (state == AutomatonState.EXPECTING_INFIX_OR_POSTFIX_OP)
                 {
-                    if( opinfo.assoc == Associativity.LEFT ){
+                    if (opinfo.assoc == Associativity.LEFT)
+                    {
                         //ok: it is a postfix operator (ex: x++)
                         //no state transition because we can repeat the operator
-                    } else {
+                    }
+                    else
+                    {
                         //it is a prefix operator (ex: ~3)
                         Utils.error("error");
                     }
@@ -242,7 +266,8 @@ public abstract class ExprNode : StmtNode
         termStack.Push(newNode);
     }
 
-    public static bool canParse(Tokenizer T){
+    public static bool canParse(Tokenizer T)
+    {
         var t = T.peek();
         switch (t)
         {
@@ -260,15 +285,22 @@ public abstract class ExprNode : StmtNode
         }
         return false;
     }
-   
+
+    public virtual ResultLocation getResultLocation()
+    {
+        if(this.temporary == null )
+            throw new Exception();
+        return this.temporary;
+    }
 }
 
-public class LegalOperand{
+public class LegalOperand
+{
     public VarType operandType;
     public VarType resultType;
     public LegalOperand(VarType op, VarType res)
     {
-        this.operandType=op;
-        this.resultType=res;
+        this.operandType = op;
+        this.resultType = res;
     }
 }

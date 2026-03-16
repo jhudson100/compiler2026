@@ -44,6 +44,17 @@ public class ReturnExprNode : ReturnNode
     {
         throw new NotImplementedException();
     }
+    public override void genCode()
+    {
+        expr.genCode();
+        expr.getResultLocation().moveToRegister(Register.rax);
+        ASM.Asm.emit(
+            new Comment($"return from {this.RETURN}"),
+            new OpMovRegReg( src: Register.rbp, dst: Register.rsp),
+            new OpPopReg(Register.rbp),
+            new OpRet()
+        );
+    }
 
 }
 public class ReturnVoidNode : ReturnNode
@@ -63,6 +74,8 @@ public class ReturnVoidNode : ReturnNode
     {
         ASM.Asm.emit(
             new Comment($"return from {this.RETURN}"),
+            new OpMovRegReg( src: Register.rbp, dst: Register.rsp),
+            new OpPopReg(Register.rbp),
             new OpRet()
         );
     }

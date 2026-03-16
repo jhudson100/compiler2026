@@ -1,3 +1,5 @@
+using ASM;
+
 public class Term: ExprNode {
     public Term(Token term): base(term){}
 
@@ -27,6 +29,26 @@ public class Term: ExprNode {
     public override void typeCheck()
     {
         throw new NotImplementedException();
+    }
+   public override void genCode()
+    {
+        long v;
+        switch (this.token.sym)
+        {
+            case "NUM":
+                v = Int64.Parse(this.token.lexeme);
+                Asm.emit(new OpMovConstReg(value: v, dst: Register.rax));
+                this.temporary!.moveFromRegister(Register.rax, StorageClass.STATIC);
+                return;
+            case "FNUM":
+                double d = Double.Parse(this.token.lexeme);
+                v = BitConverter.DoubleToInt64Bits(d);
+                Asm.emit(new OpMovConstReg(value: v, dst: Register.rax));
+                this.temporary!.moveFromRegister(Register.rax, StorageClass.STATIC);
+                return;
+            default:
+                throw new NotImplementedException();
+        }
     }
 }
 

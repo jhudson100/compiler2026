@@ -19,14 +19,14 @@ public class VarType{
     {
         throw new NotImplementedException();
     }
-    public static bool operator==(VarType v1, VarType v2){
+    public static bool operator==(VarType? v1, VarType? v2){
         if( Object.ReferenceEquals(v1,v2) )
             return true;
         if( Object.ReferenceEquals(v1,null))
             return false;
         return v1.Equals(v2);
     }
-    public static bool operator!=(VarType v1, VarType v2){
+    public static bool operator!=(VarType? v1, VarType? v2){
         return !(v1==v2);
     }
 
@@ -52,11 +52,20 @@ public class VoidType: VarType{
 public class ParamInfo{
     public string name;
     public VarType type;
+    public ParamInfo(string name, VarType type)
+    {
+        this.name=name;
+        this.type=type;
+    }
 }
 public class FuncType: VarType
 {
     public VarType returnType;
-    public List<ParamInfo> parameters;
+    public List<ParamInfo> parameters = new();
+    public FuncType(VarType returnType)
+    {
+        this.returnType = returnType;
+    }
 }
 
 public class NeverMatchesAnyType: VarType

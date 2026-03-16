@@ -1,5 +1,5 @@
 public abstract class UnaryOperator : ExprNode{
-    ExprNode right;
+    protected ExprNode right;
     LegalOperand[] legal;
     protected UnaryOperator(
         Token tok,ExprNode left,

@@ -8,23 +8,23 @@ public class StopIteration : Exception
 public class Program
 {
 
-    public static void walk(TreeNode n, Action<TreeNode> callback)
+    public static void walkPreorder(TreeNode n, Action<TreeNode> callback)
     {
         try
         {
-            walkHelper(n, callback);
+            walkPreorderHelper(n, callback);
         }
         catch (StopIteration)
         {
         }
     }
 
-    static void walkHelper(TreeNode n, Action<TreeNode> callback)
+    static void walkPreorderHelper(TreeNode n, Action<TreeNode> callback)
     {
         callback(n);
         foreach (TreeNode c in n.getChildren())
         {
-            walkHelper(c, callback);
+            walkPreorderHelper(c, callback);
         }
     }
 
@@ -48,6 +48,36 @@ public class Program
         }
         callback(n);
     }
+
+
+
+    public static void walkPreAndPost(TreeNode n,
+                Action<TreeNode> precallback,
+                Action<TreeNode> postcallback)
+    {
+        try
+        {
+            walkPreAndPostHelper(n, precallback, postcallback);
+        }
+        catch (StopIteration)
+        {
+        }
+    }
+
+    static void walkPreAndPostHelper(TreeNode n,
+                    Action<TreeNode> precallback,
+                    Action<TreeNode> postcallback)
+    {
+        precallback(n);
+        foreach (TreeNode c in n.getChildren())
+        {
+            walkPreAndPostHelper(c, precallback, postcallback);
+        }
+        postcallback(n);
+    }
+
+
+
     public static void Main(string[] args)
     {
         var T = new Tokenizer();
@@ -58,7 +88,7 @@ public class Program
 
         var p = ProgramNode.parse(T);
 
-        walk(p, (n) =>
+        walkPreorder(p, (n) =>
         {
             foreach (var c in n.getChildren())
             {
@@ -77,11 +107,46 @@ public class Program
             n.typeCheck();
         });
 
+        ExprNode? topLevel = null;
+        int numTemporaries = 0;
+        FuncdefNode? currentFunction = null;
+        walkPreAndPost(p,
+            (n) =>
+            {
+                var F = n as FuncdefNode;
+                if( F != null)
+                {
+                    currentFunction = F;
+                }
+
+                var e = n as ExprNode;
+                if (e != null)
+                {
+                    if (topLevel == null)
+                    {
+                        topLevel = e;
+                        numTemporaries = 0;
+                    }
+                    e.temporary = new Temporary(numTemporaries);
+                    numTemporaries++;
+                }
+
+            },
+            (n) =>
+            {
+                if (n == topLevel)
+                {
+                    currentFunction!.maxTemporaries = numTemporaries;
+                    topLevel = null;
+                }
+
+            }
+        );
 
         p.genCode();
         using (var w = new StreamWriter("out.asm"))
         {
-            ASM.Asm.write(w, new ASM.Label()) ; //this is bogus
+            ASM.Asm.write(w, new ASM.Label()); //this is bogus
         }
         Run.compile("out.asm");
 
