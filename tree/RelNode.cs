@@ -1,3 +1,5 @@
+using ASM;
+
 public class RelNodeEqNeq : BinaryOperator
 {
     public RelNodeEqNeq(Token tok, ExprNode left, ExprNode right): 
@@ -14,5 +16,32 @@ public class RelNodeEqNeq : BinaryOperator
     public override void typeCheck()
     {
         throw new NotImplementedException();
+    }
+    public override void genCode()
+    {
+        this.left.genCode();
+        this.right.genCode();
+        
+        if( this.type == VarType.Float)
+        {
+            this.left.getResultLocation()!.moveToRegister(Register.xmm0);
+            this.right.getResultLocation()!.moveToRegister(Register.xmm1);
+            string cc;
+            switch( this.token.lexeme)
+            {
+                case "!=":
+                    cc="neq";
+                    break;
+                default:
+                    throw new Exception();
+            }
+            Asm.emit( 
+                new OpCmpSD(cc, Register.xmm0, Register.xmm1),
+                new OpMovRegReg(Register.xmm0, Register.rax),
+                new OpAndRegConst(Register.rax, 1 )
+            );
+            this.getResultLocation()!.moveFromRegister(Register.rax,
+                StorageClass.STATIC);
+        }
     }
 }

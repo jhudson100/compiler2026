@@ -3,8 +3,8 @@ namespace ASM
     
     public class OpMovRegReg : Op
     {
-        IntRegister src,dst;
-        public OpMovRegReg( IntRegister src, IntRegister dst)
+        Register src,dst;
+        public OpMovRegReg( Register src, Register dst)
         {
             this.src=src;
             this.dst=dst;

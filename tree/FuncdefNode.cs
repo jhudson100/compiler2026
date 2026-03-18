@@ -56,7 +56,7 @@ public class FuncdefNode: TreeNode{
             new OpPushReg(Register.rbp),
             new OpMovRegReg( src: Register.rsp, dst: Register.rbp ),
             new Comment( $"Allocate space for {this.maxTemporaries} temporaries"),
-            new OpSubRegConstant(Register.rsp, 
+            new OpSubRegConst(Register.rsp, 
                     this.maxTemporaries * 16)
         );
         this.stmts.genCode();

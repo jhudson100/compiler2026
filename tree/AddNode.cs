@@ -14,11 +14,16 @@ public class AddNode : BinaryOperator
 
     public override void setType()
     {
-        throw new NotImplementedException();
+        this.type = this.left.type;
     }
 
     public override void typeCheck()
     {
+        if( this.left.type != this.right.type )
+            Utils.error($"Bad types for addition {this.token}");
+        if( this.left.type == VarType.Bool )
+            Utils.error($"Bad types for addition {this.token}");
+        
         throw new NotImplementedException();
     }
 
