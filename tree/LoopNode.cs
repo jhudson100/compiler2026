@@ -1,7 +1,12 @@
+
+using ASM;
+
 public class LoopNode : StmtNode
 {
     ExprNode expr;
     StmtsNode stmts;
+    public Label test = new Label();
+    public Label endLoop = new Label();
 
     private LoopNode(ExprNode expr, StmtsNode stmts){
         this.expr=expr;
@@ -24,5 +29,18 @@ public class LoopNode : StmtNode
         {
             Utils.error("Error");
         }
+    }
+
+    public override void genCode()
+    {
+        Asm.emit( test );
+        expr.genCode();     //loop expression
+        expr.getResultLocation()!.moveToRegister(Register.rax);
+        Asm.emit( new OpTest(Register.rax, Register.rax),
+                  new OpJcc( "z", endLoop )
+        );
+        stmts.genCode();    //loop body
+        Asm.emit( new OpJmp( test ) );
+        Asm.emit( endLoop );
     }
 }

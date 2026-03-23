@@ -10,6 +10,8 @@ public static class Terminals{
         STRINGCONSTANT :: ""(\\""|[^""])*""
         EQNEQOP :: ==|!=
         GLOP :: >=|>|<=|<
+        BREAK :: break 
+        CONTINUE :: continue
     ";
 
     public class Terminal{

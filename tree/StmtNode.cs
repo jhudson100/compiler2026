@@ -13,6 +13,11 @@ public abstract class StmtNode : TreeNode
             return ExprNode.parse(T);
         }
         
+        if( BreakNode.canParse(T))
+        {
+            return BreakNode.parse(T);
+        }
+
         Utils.error($"Expecting statement but did not get one at line"); //{T.getCurrentLine()}");
         throw new Exception(); //bogus
     }
