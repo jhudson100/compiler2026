@@ -8,6 +8,10 @@ namespace ASM
         {
             this.lbl = $"lbl{counter_++}";
         }
+        public Label(string str)
+        {
+            this.lbl = str;
+        }
         public override string ToString(){
             return $"{lbl}:";
         }

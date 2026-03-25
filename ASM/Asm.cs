@@ -32,6 +32,9 @@ call ExitProcess
             {
                 outputfile.WriteLine(op);
             }
+
+            outputfile.WriteLine(".section .bss");
+            throw new NotImplementedException();
         }
     }
 }

@@ -122,13 +122,16 @@ public class Program
                 var e = n as ExprNode;
                 if (e != null)
                 {
-                    if (topLevel == null)
-                    {
-                        topLevel = e;
-                        numTemporaries = 0;
+                    var v = e as Variable;
+                    if( v == null ){
+                        if (topLevel == null)
+                        {
+                            topLevel = e;
+                            numTemporaries = 0;
+                        }
+                        e.temporary = new Temporary(numTemporaries);
+                        numTemporaries++;
                     }
-                    e.temporary = new Temporary(numTemporaries);
-                    numTemporaries++;
                 }
 
             },
@@ -136,7 +139,9 @@ public class Program
             {
                 if (n == topLevel)
                 {
-                    currentFunction!.maxTemporaries = numTemporaries;
+                    currentFunction!.maxTemporaries = 
+                        Math.Max(currentFunction!.maxTemporaries,
+                                numTemporaries);
                     topLevel = null;
                 }
 

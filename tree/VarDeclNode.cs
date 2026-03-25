@@ -3,6 +3,14 @@ public class VardeclNode : StmtNode
     private VardeclNode() { }
     public static new VardeclNode parse(Tokenizer T)
     {
+        if( FuncdefNode.currentFunction == null)
+        {
+            //we are at global scope
+        } else
+        {
+            //we are a local
+            FuncdefNode.currentFunction.numLocals++;
+        }
         throw new NotImplementedException();
     }
     public static bool canParse(Tokenizer T)
