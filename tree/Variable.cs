@@ -9,6 +9,13 @@ public class Variable : Term, ResultLocation, LValue
 
     }
 
+    public void moveFromRegister(FloatRegister reg, StorageClass klass)
+    {
+        //bonus
+        throw new NotImplementedException();
+    }
+
+
     public void moveFromRegister(IntRegister reg, StorageClass klass)
     {
         //we should never try to do this (bug!)
@@ -19,6 +26,12 @@ public class Variable : Term, ResultLocation, LValue
     {
         this.info!.location.copyAddressToRegister(reg);
         Asm.emit(new OpMovRegIndReg(offset: 0, src: reg, dst: reg));
+    }
+
+    public void moveToRegister(FloatRegister reg)
+    {
+        //bonus
+        throw new NotImplementedException();
     }
 
     void figureOutVarInfo()

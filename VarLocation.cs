@@ -37,6 +37,10 @@ public class LocalLocation : VarLocation
     {
         counter = 0;
     }
+    public override void copyAddressToRegister(IntRegister reg)
+    {
+        throw new NotImplementedException();
+    }
 }
 public class ParameterLocation : VarLocation
 {
@@ -52,10 +56,15 @@ public class ParameterLocation : VarLocation
     }
     public override void copyAddressToRegister(IntRegister reg)
     {
-        int offset = 16 * this.number
-        Asm.emit(new OpLea(offset: offset, mem: Register.rbp, dst: reg));
+        int offset = 16 * this.number;
+        Asm.emit(new OpLea(offset: offset, src: Register.rbp, dst: reg));
     }
 }
+
 public class MemberLocation : VarLocation
 {
+    public override void copyAddressToRegister(IntRegister reg)
+    {
+        throw new NotImplementedException();
+    }
 }

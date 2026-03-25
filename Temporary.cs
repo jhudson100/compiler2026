@@ -6,7 +6,13 @@ public class Temporary: ResultLocation {
         this.number=number;
     }
 
-    public void moveToRegister(Register reg)
+    public void moveToRegister(FloatRegister reg)
+    {
+        //bonus functionality
+        throw new NotImplementedException();
+    }
+
+    public void moveToRegister(IntRegister reg)
     {
         Asm.emit(new OpMovRegIndReg(
             offset: -(this.number + 1) * 16,
@@ -14,7 +20,14 @@ public class Temporary: ResultLocation {
             dst: reg)
         );
     }
-    public void moveFromRegister(Register reg, StorageClass klass)
+    
+    public void moveFromRegister(FloatRegister reg, StorageClass klass)
+    {
+        //bonus code
+        throw new NotImplementedException();
+    }
+
+    public void moveFromRegister(IntRegister reg, StorageClass klass)
     {
         Asm.emit(new OpMovRegRegInd(
             src: reg,

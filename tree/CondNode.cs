@@ -4,7 +4,7 @@ public class CondNode : StmtNode
 {
     //first thing: The condition (null= this is the else branch)
     //second thing: statements for that branch
-    List<Tuple< ExprNode?, StmtsNode> > alternatives;
+    List<Tuple< ExprNode?, StmtsNode> > alternatives = new();
 
     public override List<TreeNode> getChildren()
     {
