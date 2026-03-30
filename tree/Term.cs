@@ -38,17 +38,21 @@ public class Term: ExprNode {
             case "NUM":
                 v = Int64.Parse(this.token.lexeme);
                 Asm.emit(new OpMovConstReg(value: v, dst: Register.rax));
-                this.temporary!.moveFromRegister(Register.rax, StorageClass.STATIC);
+                this.temporary!.copyFromRegister(Register.rax, StorageClass.STATIC);
                 return;
             case "FNUM":
                 double d = Double.Parse(this.token.lexeme);
                 v = BitConverter.DoubleToInt64Bits(d);
                 Asm.emit(new OpMovConstReg(value: v, dst: Register.rax));
-                this.temporary!.moveFromRegister(Register.rax, StorageClass.STATIC);
+                this.temporary!.copyFromRegister(Register.rax, StorageClass.STATIC);
                 return;
             default:
                 throw new NotImplementedException();
         }
+    }
+    public override void setupCFG()
+    {
+        this.entry.addNext(this.exit);
     }
 }
 

@@ -11,7 +11,10 @@ public class FuncdefNode: TreeNode{
 
     public static FuncdefNode? currentFunction = null;
 
-    Label lbl = new();
+    //if you want to call this function, this is the label
+    //where the function's code starts
+    public Label lbl = new();
+
     private FuncdefNode(Token name)
     {
         this.name=name;
@@ -27,7 +30,8 @@ public class FuncdefNode: TreeNode{
 
         //LocalLocation.resetCounter();
         ParameterLocation.resetCounter();
-        SymbolTable.declare(name,new FuncType(new VoidType()),new GlobalLocation());
+        var ftype = new FuncType(new VoidType(),f);
+        SymbolTable.declare(name,ftype,new GlobalLocation());
         SymbolTable.addScope();
         T.expect("LPAREN");
 
@@ -74,7 +78,22 @@ public class FuncdefNode: TreeNode{
                     (this.maxTemporaries+this.numLocals) * 16)
         );
         this.stmts.genCode();
+
+
+
+         ASM.Asm.emit(
+            new Comment($"return fall off end"),
+            new OpMovRegReg( src: Register.rbp, dst: Register.rsp),
+            new OpPopReg(Register.rbp),
+            new OpRet()
+        );
+
         Asm.emit(new Comment($" ************ End of {this.name.lexeme} *********"));
     }
 
+    public override void setupCFG()
+    {
+        this.entry.addNext(this.stmts.entry);
+        this.stmts.exit.addNext(this.exit);
+    }
 }

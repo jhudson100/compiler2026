@@ -30,12 +30,12 @@ public class AssignNode : BinaryOperator
         V.copyAddressToRegister(Register.rax);
 
         //move the value of the temporary into rbx
-        this.right.getResultLocation()!.moveToRegister(Register.rbx);
+        this.right.getResultLocation()!.copyToRegister(Register.rbx, Register.rcx);
 
         //copy value of temporary into our destination variable
         Asm.emit( new OpMovRegRegInd(src:Register.rbx,
                 dst:Register.rax, offset: 0));
     
-        Console.Error.WriteLine("FIXME: Not handling storage class");
+        throw new NotImplementedException("FIXME: Not copying storage class");
     }
 }

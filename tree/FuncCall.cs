@@ -1,3 +1,5 @@
+using ASM;
+
 public class FuncCall : BinaryOperator
 {
     public FuncCall(Token tok, ExprNode left, ExprNode right): 
@@ -61,6 +63,54 @@ public class FuncCall : BinaryOperator
 
         ptypes.Add(c.right.type);
 
+    }
+
+
+    public override void genCode()
+    {
+        if( this.right as NoArgs != null)
+        {
+            //nothing to do
+        } else
+        {
+            ExprNode n = this.left;
+            while( (n as CommaNode) != null )
+            {
+                //push right child's value to stack
+                (n as CommaNode)!.right.genCode();
+                (n as CommaNode)!.right.getResultLocation()!.copyToRegister(Register.rax, Register.rbx);
+                Asm.emit( new OpPushReg( Register.rbx )); //storage class
+                Asm.emit( new OpPushReg( Register.rax )); //value
+                n = (n as CommaNode)!.left;
+            }
+            //push n's value to stack
+            throw new NotImplementedException("FINISH THIS");
+            
+        }
+        Variable? fname = this.left as Variable;
+        if( fname == null)
+        {
+            throw new Exception("This should not happen yet");
+        }
+        
+        var ftype = fname.info!.type as FuncType ;
+        if( ftype == null )
+            Utils.error($"Can't use a non function as a function at line {this.token.line}");
+        
+        Asm.emit( new OpCall( ftype.declarer.lbl ) ) ;
+
+        if( ftype.returnType == VarType.Void)
+        {
+            //nothing to do
+        } else if( ftype.returnType == VarType.Int || ftype.returnType == VarType.Bool || ftype.returnType == VarType.String){
+            this.getResultLocation()!.copyFromRegister(Register.rax, Register.rbx);
+        } else
+        {
+            throw new NotImplementedException();
+        }
+
+        if( ftype.parameters.Count > 0 )
+            Asm.emit(new OpAddRegConst(Register.rsp, 16*ftype.parameters.Count));
     }
 
 }

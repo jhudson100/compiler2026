@@ -36,4 +36,8 @@ public abstract class BinaryOperator : ExprNode{
     {
         throw new NotImplementedException();
     }
+    public override void setupCFG()
+    {
+        throw new NotImplementedException("Link this.entry to left.entry, left.exit to right.entry, right.exit to this.exit");
+    }
 }

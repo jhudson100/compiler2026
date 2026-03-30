@@ -47,7 +47,7 @@ public class ReturnExprNode : ReturnNode
     public override void genCode()
     {
         expr.genCode();
-        expr.getResultLocation().moveToRegister(Register.rax);
+        expr.getResultLocation().copyToRegister(Register.rax, Register.rbx);
         ASM.Asm.emit(
             new Comment($"return from {this.RETURN}"),
             new OpMovRegReg( src: Register.rbp, dst: Register.rsp),
@@ -55,7 +55,22 @@ public class ReturnExprNode : ReturnNode
             new OpRet()
         );
     }
-
+    public override void setupCFG()
+    {
+        FuncdefNode? F=null;
+        TreeNode n = this;
+        while( n != null)
+        {
+            F = n as FuncdefNode;
+            if( F != null )
+                break;
+        }
+        if( F == null )
+            throw new Exception("Return outside function? How is this possible?");
+        this.entry.addNext(expr.entry);
+        expr.exit.addNext(F.exit);
+        //leave this.exit unlinked
+    }
 }
 public class ReturnVoidNode : ReturnNode
 {
@@ -78,5 +93,9 @@ public class ReturnVoidNode : ReturnNode
             new OpPopReg(Register.rbp),
             new OpRet()
         );
+    }
+    public override void setupCFG()
+    {
+        throw new NotImplementedException();
     }
 }

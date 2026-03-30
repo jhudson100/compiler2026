@@ -29,8 +29,9 @@ public class ShiftNode : BinaryOperator
 
         this.left.genCode();
         this.right.genCode();
-        this.left.getResultLocation()!.moveToRegister(Register.rax);
-        this.right.getResultLocation()!.moveToRegister(Register.rcx);
+        //must be static storage
+        this.left.getResultLocation()!.copyToRegister(Register.rax,null);
+        this.right.getResultLocation()!.copyToRegister(Register.rcx,null);
 
         switch (this.token.lexeme)
         {
@@ -48,6 +49,6 @@ public class ShiftNode : BinaryOperator
             default: 
                 throw new Exception();
         }
-        this.getResultLocation()!.moveFromRegister(Register.rax, StorageClass.STATIC);
+        this.getResultLocation()!.copyFromRegister(Register.rax, StorageClass.STATIC);
     }
 }

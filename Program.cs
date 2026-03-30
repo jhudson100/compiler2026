@@ -76,6 +76,23 @@ public class Program
         postcallback(n);
     }
 
+    static void fallOffEndCheck(CFGNode n, CFGNode funcExit, HashSet<CFGNode> visited)
+    {
+        visited.Add(n);
+        if( n == funcExit)
+        {
+            Utils.error("Did not use return in non-void function");
+        }
+        if( n.owner as ReturnNode != null)
+        {
+            return;
+        }
+        foreach(var nxt in n.next)
+        {
+            if( !visited.Contains(nxt))
+                fallOffEndCheck(nxt,funcExit,visited);
+        }
+    }
 
 
     public static void Main(string[] args)
@@ -147,6 +164,20 @@ public class Program
 
             }
         );
+
+
+        walkPostorder( p, (n) => {
+            n.setupCFG();
+        });
+
+        walkPreorder(p, (n) =>
+        {
+            var F = n as FuncdefNode;
+            if (F != null && (F.info!.type as FuncType)!.returnType != VarType.Void)
+            {
+                fallOffEndCheck(F.entry,F.exit,new());
+            }
+        });
 
         p.genCode();
         using (var w = new StreamWriter("out.asm"))

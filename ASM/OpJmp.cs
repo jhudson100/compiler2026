@@ -11,7 +11,7 @@ namespace ASM
         }
         public override string ToString()
         {
-            return $"jmp ${this.target}";
+            return $"jmp {this.target}";
         }
     }
 }

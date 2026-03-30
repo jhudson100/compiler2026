@@ -2,33 +2,41 @@ using ASM;
 
 public class Variable : Term, ResultLocation, LValue
 {
-    VarInfo? info;
+    public VarInfo? info;
 
     public Variable(Token tok) : base(tok)
     {
 
     }
 
-    public void moveFromRegister(FloatRegister reg, StorageClass klass)
+    public void copyFromRegister(FloatRegister reg, StorageClass klass)
     {
         //bonus
         throw new NotImplementedException();
     }
 
 
-    public void moveFromRegister(IntRegister reg, StorageClass klass)
+    public void copyFromRegister(IntRegister reg, StorageClass klass)
     {
         //we should never try to do this (bug!)
         throw new Exception();
     }
 
-    public void moveToRegister(IntRegister reg)
+    public void copyFromRegister(IntRegister reg, IntRegister? klass)
+    {
+        //we should never try to do this (bug!)
+        throw new Exception();
+    }
+
+    public void copyToRegister(IntRegister reg, IntRegister? klass)
     {
         this.info!.location.copyAddressToRegister(reg);
         Asm.emit(new OpMovRegIndReg(offset: 0, src: reg, dst: reg));
+        if(klass != null )
+            Asm.emit(new OpMovRegIndReg(offset: 8, src: reg, dst: klass));
     }
 
-    public void moveToRegister(FloatRegister reg)
+    public void copyToRegister(FloatRegister reg, IntRegister? klass)
     {
         //bonus
         throw new NotImplementedException();

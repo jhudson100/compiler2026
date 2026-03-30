@@ -6,28 +6,29 @@ public class Temporary: ResultLocation {
         this.number=number;
     }
 
-    public void moveToRegister(FloatRegister reg)
+    public void copyToRegister(FloatRegister reg, IntRegister? klass)
     {
         //bonus functionality
         throw new NotImplementedException();
     }
 
-    public void moveToRegister(IntRegister reg)
+    public void copyToRegister(IntRegister reg, IntRegister? klass)
     {
         Asm.emit(new OpMovRegIndReg(
             offset: -(this.number + 1) * 16,
             src: Register.rbp,
             dst: reg)
         );
+        throw new NotImplementedException("Copy storage class to klass (if klass is not null)");
     }
     
-    public void moveFromRegister(FloatRegister reg, StorageClass klass)
+    public void copyFromRegister(FloatRegister reg, StorageClass klass)
     {
         //bonus code
         throw new NotImplementedException();
     }
 
-    public void moveFromRegister(IntRegister reg, StorageClass klass)
+    public void copyFromRegister(IntRegister reg, StorageClass klass)
     {
         Asm.emit(new OpMovRegRegInd(
             src: reg,
@@ -39,4 +40,15 @@ public class Temporary: ResultLocation {
             dst: Register.rbp));
     }
     
+    public void copyFromRegister(IntRegister reg, IntRegister klass)
+    {
+        Asm.emit(new OpMovRegRegInd(
+            src: reg,
+            offset: -(this.number + 1) * 16,
+            dst: Register.rbp));
+        Asm.emit(new OpMovRegRegInd(
+            src: klass,
+            offset: -(this.number + 1) * 16 + 8,
+            dst: Register.rbp));
+    }
 }

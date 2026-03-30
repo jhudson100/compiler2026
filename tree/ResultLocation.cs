@@ -2,8 +2,11 @@ using ASM;
 
 public interface ResultLocation
 {
-    void moveToRegister(IntRegister reg);
-    void moveFromRegister(IntRegister reg, StorageClass klass);
-    void moveToRegister(FloatRegister reg);
-    void moveFromRegister(FloatRegister reg, StorageClass klass);
+    void copyToRegister(IntRegister reg, IntRegister? klass);
+    void copyFromRegister(IntRegister reg, StorageClass klass);
+    void copyFromRegister(IntRegister reg, IntRegister klass);
+
+    //bonus
+    void copyToRegister(FloatRegister reg, IntRegister? klass);
+    void copyFromRegister(FloatRegister reg, StorageClass klass);
 }

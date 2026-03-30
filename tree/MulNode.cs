@@ -23,13 +23,15 @@ public class MulNode : BinaryOperator
                 case "*":
                 case "/":
                 case "%":
-                    this.left.getResultLocation()!.moveToRegister(Register.rax);
+                    //storage class must be static here
+                    this.left.getResultLocation()!.copyToRegister(Register.rax,null);
                     Asm.emit(new OpCQO());
-                    this.right.getResultLocation()!.moveToRegister(Register.rbx);
+                    //storage class must be static here
+                    this.right.getResultLocation()!.copyToRegister(Register.rbx,null);
                     Asm.emit(
                         new OpDiv(Register.rbx)
                     );
-                    this.getResultLocation()!.moveFromRegister(Register.rdx, StorageClass.STATIC);
+                    this.getResultLocation()!.copyFromRegister(Register.rdx, StorageClass.STATIC);
                     break;
                 default:
                     throw new Exception();
@@ -41,12 +43,13 @@ public class MulNode : BinaryOperator
             switch (this.token.lexeme)
             {
                 case "*":
-                    this.left.getResultLocation()!.moveToRegister(Register.xmm0);
-                    this.right.getResultLocation()!.moveToRegister(Register.xmm1);
+                    //storage class must be static here
+                    this.left.getResultLocation()!.copyToRegister(Register.xmm0,null);
+                    this.right.getResultLocation()!.copyToRegister(Register.xmm1,null);
                     Asm.emit(
                         new OpFMul( Register.xmm0, Register.xmm1 )
                     );
-                    this.getResultLocation()!.moveFromRegister(Register.xmm0, StorageClass.STATIC);
+                    this.getResultLocation()!.copyFromRegister(Register.xmm0, StorageClass.STATIC);
                     break;
                 case "/":
                 case "%":

@@ -20,8 +20,9 @@ public class RelNodeGreaterLess : BinaryOperator
     {
         left.genCode();
         right.genCode();
-        left.getResultLocation()!.moveToRegister(Register.rax);
-        right.getResultLocation()!.moveToRegister(Register.rbx);
+        //must be static storage
+        left.getResultLocation()!.copyToRegister(Register.rax,null);
+        right.getResultLocation()!.copyToRegister(Register.rbx,null);
         Asm.emit(new OpXor(Register.rcx,Register.rcx));
         Asm.emit(new OpXor(Register.rdx,Register.rdx));
         Asm.emit(new OpInc(Register.rdx));
@@ -34,7 +35,7 @@ public class RelNodeGreaterLess : BinaryOperator
             default:
                 throw new Exception();
         }
-        this.getResultLocation()!.moveFromRegister(Register.rcx,StorageClass.STATIC);
+        this.getResultLocation()!.copyFromRegister(Register.rcx,StorageClass.STATIC);
         
     }
 }

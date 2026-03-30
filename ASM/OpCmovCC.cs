@@ -9,7 +9,9 @@ namespace ASM
         IntRegister dst; 
         public OpCmovCC(string cc, IntRegister src, IntRegister dst)
         {
-            throw new NotImplementedException();
+            this.cc=cc;
+            this.src=src;
+            this.dst=dst;
         }
         public override string ToString()
         {

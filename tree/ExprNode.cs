@@ -61,6 +61,8 @@ public abstract class ExprNode : StmtNode
             this.precedence = precedence;
             this.assoc = assoc;
             this.maker = maker;
+            this.arity=-1;      //bogus; implement this!
+            throw new NotImplementedException("Implement arity");
         }
         public OpInfo(int precedence, Associativity assoc, Func<Token, ExprNode, ExprNode> maker)
         {

@@ -5,13 +5,14 @@ public class NegateNode : UnaryOperator{
 
     public override void genCode()
     {
-        this.right.genCode();
+        this.expr.genCode();
         if( this.type == VarType.Int ){
-            this.right.getResultLocation().moveToRegister(Register.rax);
+            //must be static storage
+            this.expr.getResultLocation().copyToRegister(Register.rax,null);
             Asm.emit( 
                 new OpNeg(Register.rax)
             );
-            this.getResultLocation().moveFromRegister( Register.rax, StorageClass.STATIC);
+            this.getResultLocation().copyFromRegister( Register.rax, StorageClass.STATIC);
         } else
         {
             throw new NotImplementedException();

@@ -16,6 +16,11 @@ public class ProgramNode : TreeNode
         return p;
     }
 
+    public override void setupCFG()
+    {
+        //nothing to do
+    }
+    
     public override List<TreeNode> getChildren()
     {
         List<TreeNode> tmp = new();

@@ -25,7 +25,8 @@ public class CondNode : StmtNode
             if( expr != null)
             {
                 expr.genCode();
-                expr.getResultLocation()!.moveToRegister(Register.rax);
+                //no need to copy storage class here
+                expr.getResultLocation()!.copyToRegister(Register.rax,null);
                 Asm.emit( 
                     new OpTest(Register.rax, Register.rax),
                     new OpJcc( "z", nextAlternative)  
@@ -40,5 +41,10 @@ public class CondNode : StmtNode
         //The exception is here so you won't miss this comment.
         throw new NotSupportedException();
 
+    }
+
+    public override void setupCFG()
+    {
+        throw new NotImplementedException();
     }
 }

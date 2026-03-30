@@ -1,5 +1,5 @@
 public abstract class UnaryOperator : ExprNode{
-    protected ExprNode right;
+    protected ExprNode expr;
     LegalOperand[] legal;
     protected UnaryOperator(
         Token tok,ExprNode left,
@@ -20,5 +20,10 @@ public abstract class UnaryOperator : ExprNode{
     public override void typeCheck()
     {
         throw new NotImplementedException();
+    }
+    public override void setupCFG()
+    {
+        this.entry.addNext( this.expr.entry );
+        this.expr.exit.addNext(this.exit);
     }
 }

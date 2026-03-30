@@ -27,4 +27,20 @@ public class StmtsNode : TreeNode
     {
         throw new NotImplementedException();
     }
+
+    public override void setupCFG()
+    {
+        if( stmts.Count == 0)
+        {
+            this.entry.addNext(this.exit);
+        } else
+        {
+            this.entry.addNext( this.stmts[0].entry);
+            for(int i = 1; i < this.stmts.Count; i++)
+            {
+                this.stmts[i-1].exit.addNext(this.stmts[i].entry);
+            }
+            this.stmts[^1].exit.addNext(this.exit);
+        }
+    }
 }

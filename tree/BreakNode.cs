@@ -31,7 +31,7 @@ public class BreakNode : StmtNode
         var p = this.parent;
         while (p != null)
         {
-            var L = p as LoopNode ;
+            var L = p as WhileNode ;
             if( L != null)
             {
                 Asm.emit(new Comment($"Break at {this.token}"));
@@ -47,5 +47,10 @@ public class BreakNode : StmtNode
         }
     }
 
+    public override void setupCFG()
+    {
+        WhileNode L; //set it equal to nearest LoopNode parent (either while or repeat loop) 
+        throw new NotImplementedException("this.entry to L.exit");
+    }
     
 }

@@ -24,8 +24,9 @@ public class RelNodeEqNeq : BinaryOperator
         
         if( this.type == VarType.Float)
         {
-            this.left.getResultLocation()!.moveToRegister(Register.xmm0);
-            this.right.getResultLocation()!.moveToRegister(Register.xmm1);
+            //must be static storage
+            this.left.getResultLocation()!.copyToRegister(Register.xmm0,null);
+            this.right.getResultLocation()!.copyToRegister(Register.xmm1,null);
             string cc;
             switch( this.token.lexeme)
             {
@@ -40,7 +41,7 @@ public class RelNodeEqNeq : BinaryOperator
                 new OpMovRegReg(Register.xmm0, Register.rax),
                 new OpAndRegConst(Register.rax, 1 )
             );
-            this.getResultLocation()!.moveFromRegister(Register.rax,
+            this.getResultLocation()!.copyFromRegister(Register.rax,
                 StorageClass.STATIC);
         }
     }

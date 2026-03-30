@@ -30,4 +30,10 @@ public class VardeclNode : StmtNode
     {
         throw new NotImplementedException();
     }
+
+    public override void setupCFG()
+    {
+        //dummy, no control here
+        this.entry.addNext(this.exit);
+    }
 }

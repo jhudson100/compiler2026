@@ -24,16 +24,18 @@ public class LogicalNode : BinaryOperator
     {
         if( this.token.lexeme == "and" ){
             this.left.genCode();
-            this.left.getResultLocation()!.moveToRegister(Register.rax);
+            //storage class must be static here
+            this.left.getResultLocation()!.copyToRegister(Register.rax,null);
             var lbl = new Label();
             Asm.emit( 
                 new OpCmpRegImm(Register.rax,0),
                 new OpJcc( "e", lbl)
             );
             this.right.genCode();
-            this.right.getResultLocation()!.moveToRegister(Register.rax);
+            //storage class must be static here
+            this.right.getResultLocation()!.copyToRegister(Register.rax,null);
             Asm.emit(lbl);
-            this.getResultLocation()!.moveFromRegister( Register.rax,StorageClass.STATIC);
+            this.getResultLocation()!.copyFromRegister( Register.rax,StorageClass.STATIC);
         } else
         {
             throw new NotImplementedException();
