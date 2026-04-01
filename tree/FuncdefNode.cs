@@ -15,7 +15,7 @@ public class FuncdefNode: TreeNode{
     //where the function's code starts
     public Label lbl = new();
 
-    private FuncdefNode(Token name)
+    public FuncdefNode(Token name)
     {
         this.name=name;
         this.stmts = null!;     //will init later
@@ -30,7 +30,7 @@ public class FuncdefNode: TreeNode{
 
         //LocalLocation.resetCounter();
         ParameterLocation.resetCounter();
-        var ftype = new FuncType(new VoidType(),f);
+        var ftype = new FuncType(new VoidType(),f,false);
         SymbolTable.declare(name,ftype,new GlobalLocation());
         SymbolTable.addScope();
         T.expect("LPAREN");

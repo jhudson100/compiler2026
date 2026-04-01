@@ -63,10 +63,12 @@ public class FuncType: VarType
     public FuncdefNode declarer;
     public VarType returnType;
     public List<ParamInfo> parameters = new();
-    public FuncType(VarType returnType, FuncdefNode declarer)
+    public bool builtin;
+    public FuncType(VarType returnType, FuncdefNode declarer, bool builtin)
     {
         this.returnType = returnType;
         this.declarer = declarer;
+        this.builtin = builtin;
     }
 }
 

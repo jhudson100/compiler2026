@@ -19,13 +19,16 @@ namespace Configuration
                           "-m", "i386:x86-64",
                           "-d", "kernel32.def",
                           "-l", "kernel32.lib"
+            },
+            new string[]{@"c:\program files\llvm\bin\clang.exe",
+                          "-g", "-c", "runtime.c"
             }
         };
 
         //Command to link everything together
         public static readonly string[] linker = new string[]{
             @"c:\program files\llvm\bin\lld-link.exe", "/debug",
-            "/entry:_start", "/subsystem:console", "/out:out.exe", "{}", "kernel32.lib"
+            "/entry:_start", "/subsystem:console", "/out:out.exe", "{}", "runtime.o", "kernel32.lib"
         };
 
 
@@ -39,12 +42,16 @@ namespace Configuration
 
                 //Commands that need to be executed before compiling asm code
                 public static readonly string[][] prerequisites = new string[][]{
-                    new string[]{"clang", "-g", "-c", "ExitProcess.c"}
+                    new string[]{"clang", "-g", "-c", "ExitProcess.c"},
+                    new string[]{"clang", "-g", "-c", "WriteFile.c"},
+                    new string[]{"clang", "-g", "-c", "ReadFile.c"},
+                    new string[]{"clang", "-g", "-c", "runtime.c"}
                 };
 
                 //Command to link everything together
                 public static readonly string[] linker = new string[]{
-                    "ld.lld", "-o", "out.exe", "{}", "ExitProcess.o"
+                    "ld.lld", "-o", "out.exe", "{}", "ExitProcess.o",
+                    "runtime.o", "WriteFile.o", "ReadFile.o"
                 };
         */
     }

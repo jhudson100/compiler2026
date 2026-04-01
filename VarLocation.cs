@@ -8,16 +8,20 @@ public abstract class VarLocation
 public class GlobalLocation : VarLocation
 {
     static int counter = 0;
-    int number;
+    public readonly Label lbl;
     public GlobalLocation()
     {
-        this.number = counter++;
+        this.lbl = new Label($"lbl{counter++}");
+    }
+    public GlobalLocation(Label lbl)
+    {
+        this.lbl=lbl;
     }
     public override void copyAddressToRegister(IntRegister reg)
     {
         //example output: mov $global0, %rax
         Asm.emit(new OpMovLabelAddrReg(
-            new Label($"global{this.number}"),
+            this.lbl ,
             reg
         ));
     }

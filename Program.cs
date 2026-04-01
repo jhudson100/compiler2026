@@ -97,6 +97,8 @@ public class Program
 
     public static void Main(string[] args)
     {
+        SymbolTable.populateBuiltins();
+        
         var T = new Tokenizer();
         using (var r = new StreamReader(args[0]))
         {

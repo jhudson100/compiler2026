@@ -20,11 +20,22 @@ namespace ASM
 _start:
 andq $~0xf, %rsp   //align the stack
 
+sub $32, %rsp
+call rtinit
+add $32, %rsp
+
+
 call {mainLabel.lbl}
+
+push %rax
+
+sub $32, %rsp
+call rtcleanup
+add $32, %rsp
 
 //main's return value comes back in rax
 //Call ExitProcess(rax)
-movq %rax, %rcx
+pop %rcx        //saved rax value from main
 subq $32, %rsp     //shadow space
 call ExitProcess
 ");
