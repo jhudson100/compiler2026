@@ -44,6 +44,35 @@ call ExitProcess
                 outputfile.WriteLine(op);
             }
 
+
+            outputfile.WriteLine("emptyString:");
+            outputfile.WriteLine("    .quad 0");
+
+            foreach(var x in StringPool.pewl)
+            {
+                string s = x.Key ;
+                Label lbl = x.Value;
+                //write out label and then the string length
+                //and then string data
+                throw new NotImplementedException();
+            }
+
+            outputfile.WriteLine(".section .data");
+            
+            foreach(var tmp in SymbolTable.current.decls){
+                var name = tmp.Key;
+                var info = tmp.Value;
+                if( info.type == VarType.String)
+                {
+                    outputfile.WriteLine(
+                            (info.location as GlobalLocation)!.lbl
+                    );
+                    outputfile.WriteLine(".quad emptyString");
+                    outputfile.WriteLine($".quad {(int)StorageClass.STATIC}");
+                    
+                }
+            }
+
             outputfile.WriteLine(".section .bss");
             throw new NotImplementedException();
         }

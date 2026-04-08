@@ -5,12 +5,12 @@ public class SymbolTable
 
     //The current symbol table.
     //Initialize with a global symbol table
-    private static SymbolTable current = new SymbolTable(null);
+    public static SymbolTable current = new SymbolTable(null);
 
     //linked list
     private SymbolTable? prev;
 
-    private Dictionary<string, VarInfo> decls = new();
+    public Dictionary<string, VarInfo> decls = new();
 
 
     private static void declareBuiltin(string name, VarType rtype,
@@ -32,6 +32,7 @@ public class SymbolTable
         declareBuiltin("newline", VarType.Void, []);
         declareBuiltin("putv", VarType.Bool, [VarType.Int, VarType.Int]);
         declareBuiltin("getc", VarType.Int, []);
+        declareBuiltin("print", VarType.Void, [VarType.String]);
     }
 
     //create new table and link to previous one

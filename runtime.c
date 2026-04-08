@@ -19,6 +19,11 @@ typedef struct StackArg_ {
     uint64_t storageClass;
 } StackArg;
 
+typedef struct String_{
+    uint64_t length;
+    char data[1];       //length is bogus
+} String;
+
 __attribute__((ms_abi)) HANDLE GetStdHandle(DWORD d);
 __attribute__((ms_abi)) void CloseHandle(HANDLE h);
 __attribute__((ms_abi)) int WriteFile( HANDLE h, void* p, DWORD count, DWORD* numW, void* overlapped);
@@ -39,11 +44,21 @@ __attribute__((ms_abi)) void rtcleanup()
     CloseHandle(stderr);
 }
 
-
+/*  */
 __attribute__((ms_abi)) uint64_t putc(StackArg* ptr)
 {
     DWORD count;
     char c = ptr[0].value;
     WriteFile( stdout, &c, 1, &count, NULL );
     return 1;
+}
+
+
+__attribute__((ms_abi)) void print(StackArg* ptr)
+{
+    String* s = (String*) ptr[0].value;
+    DWORD count;
+    for(uint64_t i=0;i<s->length;++i){
+        WriteFile( stdout, s->data+i, 1, &count, NULL );
+    }
 }

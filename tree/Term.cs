@@ -18,6 +18,9 @@ public class Term: ExprNode {
             case "FNUM":
                 this.type=VarType.Float;
                 return;
+            case "STRINGCONSTANT":
+                this.type = VarType.String;
+                return;
             case "TYPE":
                 Utils.error("You can't use a type name here");
                 throw new Exception();
@@ -46,6 +49,13 @@ public class Term: ExprNode {
                 Asm.emit(new OpMovConstReg(value: v, dst: Register.rax));
                 this.temporary!.copyFromRegister(Register.rax, StorageClass.STATIC);
                 return;
+            case "STRINGCONSTANT":
+                Asm.emit(new OpMovLabelAddrReg(
+                            StringPool.add(this.token.lexeme) , 
+                            dst: Register.rax));
+                this.temporary!.copyFromRegister(Register.rax, StorageClass.STATIC);
+                return;
+
             default:
                 throw new NotImplementedException();
         }
