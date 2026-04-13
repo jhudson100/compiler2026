@@ -1,3 +1,4 @@
 public enum StorageClass{
-    STATIC=12345        //arbitrary number
+    STATIC=1,        //arbitrary number
+    HEAP=2
 }

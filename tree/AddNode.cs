@@ -41,6 +41,19 @@ public class AddNode : BinaryOperator
                 new OpAdd(left:Register.rax, right:Register.rbx)
             );
             this.getResultLocation()!.copyFromRegister(Register.rax, StorageClass.STATIC);
+        } else if( this.type == VarType.String){
+            this.left.genCode();
+            this.right.genCode();
+            this.left.getResultLocation()!.copyToRegister(Register.rcx,null);
+            this.right.getResultLocation()!.copyToRegister(Register.rdx,null);
+
+            Asm.emit(
+                new OpSubRegConst(Register.rsp, 32),
+                new OpCall(new Label("concatenateStrings")),
+                new OpAddRegConst(Register.rsp, 32)
+            );
+            this.getResultLocation()!.copyFromRegister(Register.rax, StorageClass.HEAP);
+      
         } else
         {
             throw new NotImplementedException();

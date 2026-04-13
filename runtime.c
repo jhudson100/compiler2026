@@ -28,12 +28,24 @@ __attribute__((ms_abi)) HANDLE GetStdHandle(DWORD d);
 __attribute__((ms_abi)) void CloseHandle(HANDLE h);
 __attribute__((ms_abi)) int WriteFile( HANDLE h, void* p, DWORD count, DWORD* numW, void* overlapped);
 
+__attribute__((ms_abi)) void* VirtualAlloc( void* addr, uint64_t size, uint32_t type, uint32_t perms);
+#define MEM_COMMIT 0x1000
+#define  MEM_RESERVE 0x2000
+#define PAGE_READWRITE 0x4
+
+typedef int BOOL;
+BOOL VirtualFree(void* addr, uint64_t size, uint32_t flags);
+#define MEM_RELEASE 0x8000
+
+char* heap;
 //runtime init
 __attribute__((ms_abi)) void rtinit()
 {
     stdin = GetStdHandle(0xfffffff6);
     stdout = GetStdHandle(0xfffffff5);
     stderr = GetStdHandle(0xfffffff4);
+    //a 1MB heap
+    heap = VirtualAlloc(0, 1<<20, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE );
 }
 
 //runtime init
@@ -61,4 +73,9 @@ __attribute__((ms_abi)) void print(StackArg* ptr)
     for(uint64_t i=0;i<s->length;++i){
         WriteFile( stdout, s->data+i, 1, &count, NULL );
     }
+}
+
+
+__attribute__((ms_abi)) String* concatenateStrings(String* s1, String* s2) {
+    ...
 }
