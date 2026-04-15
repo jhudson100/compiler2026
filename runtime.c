@@ -1,5 +1,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
+typedef signed long long int64_t;
 
 Static_assert(sizeof(uint32_t) == 4, "Bad size for uint32" );
 Static_assert(sizeof(uint64_t) == 8, "Bad size for uint64" );
@@ -77,5 +78,20 @@ __attribute__((ms_abi)) void print(StackArg* ptr)
 
 
 __attribute__((ms_abi)) String* concatenateStrings(String* s1, String* s2) {
-    ...
+    #error fixme
 }
+
+__attribute__((ms_abi)) String* intToString(int64_t number, uint64_t* rsp, uint64_t* rbp) {
+    char x[32];
+    unsigned count = toDecimal(number,x);
+    String* s = (String*) memory_alloc(rsp,rbp,count+8);
+    if(!s){
+        fatal();
+    }
+    s->length = count;
+    for(unsigned i=0;i<count;i++){
+        s->data[i] = x[i];
+    }
+    return s;
+}
+
